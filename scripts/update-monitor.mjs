@@ -230,8 +230,9 @@ for (const monitor of config.monitors) {
   });
   const state = changed ? 'updated' : facts.some(fact => fact.error) || facts.length === 0 ? 'check_incomplete' : 'no_material_update';
   const factLines = describeFacts(facts);
-  for (const fact of facts) for (const commit of fact.recentCommits || []) factLines.push(`最近提交（不一定属于本期）：${commit.title}（${isoDate(commit.date)}，${commit.url}）`);
-  const ai = await deepSummary(monitor, state, factLines, monitor.fallback);
+  const aiFacts = [...factLines];
+  for (const fact of facts) for (const commit of fact.recentCommits || []) aiFacts.push(`最近提交（不一定属于本期）：${commit.title}（${isoDate(commit.date)}，${commit.url}）`);
+  const ai = await deepSummary(monitor, state, aiFacts, monitor.fallback);
   monitors.push({
     id: monitor.id, track: monitor.track || 'mechanical_ai', name: monitor.name, shortName: monitor.shortName, category: monitor.category,
     description: monitor.description, sources: monitor.sources, state, label: labelFor(state),
