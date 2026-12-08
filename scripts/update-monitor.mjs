@@ -60,7 +60,7 @@ function sha(value) {
   return crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
 }
 function labelFor(state) {
-  return { updated: '本期有实质更新', no_material_update: '本期无实质更新', watch_signal: '待验证线索' }[state] || '本期无实质更新';
+  return { updated: '来源发生变化，待核实', no_material_update: '本期未检测到变化', check_incomplete: '来源读取不完整', watch_signal: '待验证线索' }[state] || '来源读取不完整';
 }
 function dateDiffDays(a, b) {
   return Math.floor((Date.parse(a) - Date.parse(b)) / oneDay);
@@ -73,7 +73,7 @@ async function readJson(file, fallback = null) {
 }
 async function fetchJson(url) {
   const response = await fetch(url, {
-    headers: { Accept: 'application/vnd.github+json, application/json', 'User-Agent': 'ai-cad-monitor-github-actions', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) },
+    headers: { Accept: 'application/vnd.github+json, application/json', 'User-Agent': 'ai-cad-monitor-github-actions', ...(process.env.GITHUB_TOKEN && new URL(url).origin === 'https://api.github.com' ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) },
   });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
   return response.json();
@@ -92,9 +92,15 @@ async function inspectGitHub(repo) {
       const latest = await fetchJson(`https://api.github.com/repos/${repo}/releases/latest`);
       release = { tag: latest.tag_name, publishedAt: latest.published_at, url: latest.html_url, name: latest.name || latest.tag_name };
     } catch { /* Repositories without releases are normal. */ }
+    let recentCommits = [];
+    let commitsError = null;
+    try {
+      const commits = await fetchJson(`https://api.github.com/repos/${repo}/commits?sha=${encodeURIComponent(data.default_branch)}&per_page=3`);
+      recentCommits = commits.map(commit => ({ sha: commit.sha, title: commit.commit.message.split('\n')[0], date: commit.commit.committer.date, url: commit.html_url }));
+    } catch (error) { commitsError = error.message; }
     return {
       type: 'github', repo, url: data.html_url, pushedAt: data.pushed_at, updatedAt: data.updated_at,
-      defaultBranch: data.default_branch, stars: data.stargazers_count, release,
+      defaultBranch: data.default_branch, stars: data.stargazers_count, release, recentCommits, commitsError,
       fingerprint: sha({ pushedAt: data.pushed_at, release: release?.tag, releaseDate: release?.publishedAt }),
     };
   } catch (error) { return { type: 'github', repo, error: error.message, fingerprint: `error:${repo}` }; }
@@ -122,7 +128,7 @@ function describeFacts(facts) {
   for (const fact of facts) {
     if (fact.error) { lines.push(`${fact.type} ${fact.repo || fact.id || fact.url}：读取失败（${fact.error}）`); continue; }
     if (fact.type === 'github') {
-      lines.push(`GitHub ${fact.repo}：默认分支最近推送 ${isoDate(fact.pushedAt) || '未知'}；仓库页面最近更新 ${isoDate(fact.updatedAt) || '未知'}${fact.release ? `；最新 Release ${fact.release.tag}（${isoDate(fact.release.publishedAt) || '日期未知'}）` : '；未发现正式 Release'}`);
+      lines.push(`GitHub ${fact.repo}：仓库最近推送 ${isoDate(fact.pushedAt) || '未知'}；默认分支 ${fact.defaultBranch || '未知'}${fact.release ? `；最新 Release ${fact.release.tag}（${isoDate(fact.release.publishedAt) || '日期未知'}）` : '；未取得正式 Release 信息'}${fact.commitsError ? '；最近提交读取失败' : ''}`);
     } else if (fact.type === 'huggingface') {
       lines.push(`Hugging Face ${fact.kind} ${fact.id}：最近修改 ${isoDate(fact.lastModified) || '未知'}`);
     } else if (fact.type === 'webpage') {
@@ -134,7 +140,8 @@ function describeFacts(facts) {
 async function deepSummary(monitor, state, factLines, fallback) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
-  const instructions = '你是机械 CAD（SolidWorks、NX/UG、CATIA、Creo）与 AI Agent 技术情报分析师。只根据提供的已核验元数据写中文摘要；不允许补充未给出的事实，不把 star、网页抓取、Issue、个人实测写成正式发布。输出严格 JSON：{"summary":"不超过180字","maturity":"不超过45字"}。如果没有实质变更，应明确说明无实质版本更新和下一步应关注什么。';
+  const expertise = monitor.track === 'robotics' ? '机器人学习、运动规划、控制与仿真' : '机械 CAD、工程图与 AI Agent';
+  const instructions = `你是${expertise}技术情报分析师。只根据提供的事实写中文摘要，解释提交标题时需注明仅依据标题、细节待核验。不得捏造性能、兼容性或正式发布；来源变化不等于新版本。读取失败不能断言无更新。不得跨领域套用 CAD 或机器人验收文案。输出严格 JSON：{"summary":"不超过180字","maturity":"不超过45字"}。`;
   const input = [
     `监控对象：${monitor.name}`,
     `当前判定：${state}`,
@@ -158,13 +165,13 @@ async function deepSummary(monitor, state, factLines, fallback) {
     return null;
   }
 }
-function standardSummary(state, factLines, fallback) {
+function standardSummary(state, factLines, fallback, track) {
   const failed = factLines.filter(x => x.includes('读取失败'));
   const successful = factLines.filter(x => !x.includes('读取失败'));
-  if (state === 'updated') return `检测到公开可验证来源发生变化。${successful.join('；')}。该判定只代表代码、数据、评测或官方材料的公开变化；仍需在目标 CAD 版本中验证原生文件、重建、草图约束、B-Rep 与工程图输出。`;
-  if (failed.length && !successful.length) return `${fallback.summary} 本次公开核验暂受 GitHub API 频率限制影响，下一次工作流会使用 GITHUB_TOKEN 自动重试。`;
-  if (failed.length) return `本期未将该对象判定为正式更新。已核验：${successful.join('；') || '当前没有可用元数据'}。另有 ${failed.length} 个来源读取失败，不能据此断言“无更新”，将在下一次工作流中自动重试。`;
-  return `${fallback.summary} 本次公开核验：${successful.join('；')}。`;
+  const caution = track === 'robotics' ? '机器人项目落地需核对版本兼容、仿真与真实硬件安全。' : 'CAD 项目落地需核对目标软件版本、原生模型和工程图输出。';
+  if (state === 'updated') return `检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。${successful.join('；')}。${failed.length ? `另有 ${failed.length} 个来源读取失败。` : ''}${caution}`;
+  if (failed.length) return `本次有 ${failed.length} 个来源读取失败，不能断言没有更新。${successful.length ? `已读取：${successful.join('；')}。` : ''}请稍后重试并查看原始来源。`;
+  return `本期未检测到来源元数据变化，不代表项目没有任何活动。${successful.join('；')}。${caution}`;
 }
 function reportMarkdown(data, date) {
   const updated = data.monitors.filter(x => x.state === 'updated');
@@ -177,13 +184,17 @@ function reportMarkdown(data, date) {
     '',
     '## Abstract',
     '',
-    `本期对 ${data.monitors.length} 个公开对象进行了可验证元数据核验，其中机械 + AI / CAD 与机器人 + AI 分轨展示。正式更新 ${updated.length} 个；其余对象没有发现可被归类为 release、默认分支代码、数据集、benchmark 规则或官方研究发布的实质变化。Issue、论坛和个人演示仅作为待验证线索，不作为正式能力结论。`,
+    `本期检查 ${data.monitors.length} 个公开对象，其中 ${updated.length} 个来源元数据发生变化。读取失败的对象不能判定为无更新；元数据变化不一定是新功能或正式版本，须查看原始链接。`,
     '',
   ];
   for (const [track, title] of groups) {
     const items = data.monitors.filter(x => (x.track || 'mechanical_ai') === track);
-    lines.push(`## ${title}`, '', `本轨共 ${items.length} 个监控对象，正式更新 ${items.filter(x => x.state === 'updated').length} 个。`, '');
-    for (const item of items) lines.push(`### ${item.name}`, `- 状态: ${item.state}`, `- 摘要: ${item.summary}`, `- 核验日期: ${date}`, '');
+    lines.push(`## ${title}`, '', `本轨共 ${items.length} 个监控对象，来源发生变化 ${items.filter(x => x.state === 'updated').length} 个。`, '');
+    for (const item of items) {
+      lines.push(`### ${item.name}`, `- 状态: ${item.label}`, `- 摘要: ${item.summary}`, `- 核验日期: ${date}`);
+      for (const fact of item.facts) for (const commit of fact.recentCommits || []) lines.push(`- 最近提交（不一定属于本期更新）: [${commit.title}](${commit.url})`);
+      lines.push('');
+    }
   }
   lines.push('## 原始资料链接', '');
   for (const item of data.monitors) {
@@ -191,7 +202,7 @@ function reportMarkdown(data, date) {
     for (const source of item.sources) lines.push(`- [${source.label}](${source.url})`);
     lines.push('');
   }
-  lines.push('## 判定说明', '', '- updated：仅限新的正式 release、默认分支代码、数据集、benchmark 规则/数据或官方研究发布。', '- watch_signal：Issue、论坛帖、个人实测或未合并 PR，不能等同于产品能力。', '- 机械 CAD 落地必须额外验证原生文件、特征树重建、草图约束、B-Rep、工程图/BOM/GD&T 和 PDF/DXF/STEP 输出。', '- 机器人落地必须额外验证真实硬件、标定、延迟、碰撞安全、权限隔离和 sim-to-real 差异。', '');
+  lines.push('## 判定说明', '', '- updated：与上次成功读取的来源指纹不同；网页、仓库推送或数据集变化不一定是功能更新。', '- check_incomplete：部分或全部来源读取失败，不能判断其是否更新。', '- 最近提交显示默认分支最新记录，不保证发生在本期，需查看原文。', '- watch_signal：Issue、论坛帖、个人实测或未合并 PR，不能等同于产品能力。', '');
   return lines.join('\n');
 }
 
@@ -212,21 +223,26 @@ for (const monitor of config.monitors) {
   for (const url of webpageTargets[monitor.id] || []) facts.push(await inspectWebpage(url));
   const fingerprint = sha(facts.map(x => x.fingerprint));
   const prior = previous?.monitors?.find(x => x.id === monitor.id);
-  const changed = !baselineRun && Boolean(prior?.fingerprint && prior.fingerprint !== fingerprint && facts.some(x => !x.error));
-  const state = changed ? 'updated' : 'no_material_update';
+  const key = fact => `${fact.type}:${fact.repo || fact.id || fact.url}`;
+  const changed = !baselineRun && facts.some(fact => {
+    const old = prior?.facts?.find(item => key(item) === key(fact));
+    return !fact.error && old && !old.error && fact.fingerprint !== old.fingerprint;
+  });
+  const state = changed ? 'updated' : facts.some(fact => fact.error) || facts.length === 0 ? 'check_incomplete' : 'no_material_update';
   const factLines = describeFacts(facts);
+  for (const fact of facts) for (const commit of fact.recentCommits || []) factLines.push(`最近提交（不一定属于本期）：${commit.title}（${isoDate(commit.date)}，${commit.url}）`);
   const ai = await deepSummary(monitor, state, factLines, monitor.fallback);
   monitors.push({
     id: monitor.id, track: monitor.track || 'mechanical_ai', name: monitor.name, shortName: monitor.shortName, category: monitor.category,
     description: monitor.description, sources: monitor.sources, state, label: labelFor(state),
-    summary: ai?.summary || standardSummary(state, factLines, monitor.fallback),
+    summary: ai?.summary || standardSummary(state, factLines, monitor.fallback, monitor.track),
     maturity: ai?.maturity || monitor.fallback.maturity, lastVerified: today, fingerprint, facts,
   });
 }
 const payload = {
   title: config.title, timezone: config.timezone, trackTitles: config.trackTitles || {}, generatedAt: new Date().toISOString(), lastRunDate: today,
   monitors,
-  ecosystemSignals: [{ date: '2026-09-10', title: 'just1step/solidworks-mcp Issue #44：SolidWorks 2024 草图/特征校验社区线索（未合并）', url: 'https://github.com/just1step/solidworks-mcp/issues/44' }],
+  ecosystemSignals: [{ track: 'mechanical_ai', date: '2026-09-10', title: 'just1step/solidworks-mcp Issue #44：SolidWorks 2024 草图/特征校验社区线索（未合并）', url: 'https://github.com/just1step/solidworks-mcp/issues/44' }],
   latestReport: { date: today, url: `./reports/AI-CAD-追踪报告-${today}.md` },
 };
 await fs.mkdir(path.dirname(dataPath), { recursive: true });

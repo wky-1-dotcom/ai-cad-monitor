@@ -21,5 +21,9 @@ h1,h2,h3,p { margin-top:0; } h1 { font-size:clamp(28px,4vw,42px); letter-spacing
 @media (max-width:900px){.app-shell{padding:24px 16px}.topbar{display:block}.report-meta{margin-top:18px}.summary-row{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.monitor-panel{border-right:0;border-bottom:1px solid var(--line)}.monitor-list{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-panel{padding:24px}.detail-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.monitor-list{grid-template-columns:1fr}.detail-header{display:block}.status-badge{display:inline-block;margin-top:12px}}
 .track-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.commit-list { display:grid; gap:8px; }
+.commit-list .source-link { overflow-wrap:anywhere; }
+.state-dot.check_incomplete { background:var(--yellow); }
+.status-badge.check_incomplete { color:#ffe1a0; border-color:rgba(247,201,107,.45); }
 .track-tabs a { display:inline-flex; align-items:center; padding:9px 13px; border:1px solid #2c4b79; border-radius:999px; background:#12213a; color:#bcd8ff; text-decoration:none; font-size:13px; font-weight:700; transition:.18s ease; }
 .track-tabs a:hover, .track-tabs a.active { background:#1d3b6b; border-color:#5a8edb; color:#fff; }

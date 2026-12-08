@@ -36,6 +36,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check monitoring summaries
+        run: node --test tests/update-monitor.test.mjs
       - name: Update verified source metadata and Chinese report
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

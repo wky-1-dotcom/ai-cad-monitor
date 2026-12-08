@@ -45,12 +45,20 @@ function detailItem(item) {
   root.append(create('p', 'detail-desc', item.description));
   const card = create('section', 'summary-card'); card.append(create('h3', '', '本期更新摘要')); card.append(create('p', '', item.summary)); root.append(card);
   const facts = create('div', 'detail-grid'); const verified = create('div', 'fact-box'); verified.append(create('span', '', '最后核验')); verified.append(create('strong', '', item.lastVerified)); const maturity = create('div', 'fact-box'); maturity.append(create('span', '', '成熟度 / 可用边界')); maturity.append(create('strong', '', item.maturity)); facts.append(verified, maturity); root.append(facts);
+  const commits = (item.facts || []).flatMap(fact => (fact.recentCommits || []).map(commit => ({ ...commit, repo: fact.repo })));
+  if (commits.length) {
+    const section = create('section', 'sources'); section.append(create('h3', '', '默认分支最近提交'));
+    section.append(create('p', 'detail-desc', '以下是原始提交标题，不一定发生在本期；点击查看改动和适用范围。'));
+    const list = create('div', 'commit-list');
+    for (const commit of commits) { const link = sourceLink({ label: `${commit.repo} · ${commit.title}`, url: commit.url }); list.append(link); }
+    section.append(list); root.append(section);
+  }
   const sources = create('section', 'sources'); sources.append(create('h3', '', '监控资料与真实来源')); const links = create('div', 'source-links'); item.sources.forEach(source => links.append(sourceLink(source))); sources.append(links); root.append(sources);
   return root;
 }
 function detailAll(monitors) {
   const root = document.createDocumentFragment(); root.append(create('p', 'category', track === 'robotics' ? 'ROBOTICS AI' : 'MECHANICAL AI / CAD')); root.append(create('h2', '', '本期监控总览'));
-  const intro = create('p', 'detail-desc', '选择左侧对象可查看具体资料、最新摘要与真实来源。正式更新与社区线索分开显示，不把 Issue、star 或网页刷新误判为发布。'); root.append(intro);
+  const intro = create('p', 'detail-desc', '选择左侧对象可查看摘要、最近提交和原始来源。来源变化不一定是新功能或正式版本，请点击原文核实。'); root.append(intro);
   const cards = create('div', 'all-updates'); monitors.forEach(item => { const card = create('article', 'all-card'); card.append(create('p', 'category', item.category)); card.append(create('h3', '', `${item.shortName} · ${item.label}`)); card.append(create('p', '', item.summary)); card.addEventListener('click', () => { state.selectedId = item.id; state.all = false; render(); }); cards.append(card); }); root.append(cards); return root;
 }
 function renderDetail(monitors) { const container = $('#detail-content'); container.replaceChildren(); const selected = monitors.find(item => item.id === state.selectedId); container.append(state.all || !selected ? detailAll(monitors) : detailItem(selected)); }
