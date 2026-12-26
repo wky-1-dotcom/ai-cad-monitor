@@ -5,8 +5,8 @@
     "mechanical_ai": "AI 机械 CAD 监控台",
     "robotics": "AI 机器人专家监控台"
   },
-  "generatedAt": "2026-12-23T07:37:44.019Z",
-  "lastRunDate": "2026-12-23",
+  "generatedAt": "2026-12-26T07:36:53.918Z",
+  "lastRunDate": "2026-12-26",
   "monitors": [
     {
       "id": "markov",
@@ -33,7 +33,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub markov-lab/autocad-bench：仓库最近推送 2026-08-09；默认分支 main；未取得正式 Release 信息；Hugging Face dataset markov-ai/cad-1000-hours：最近修改 2026-11-08；Hugging Face dataset markov-ai/cad-environments：最近修改 2026-11-08。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "研究数据 / benchmark",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "de1d48a6fad571eb",
       "facts": [
         {
@@ -75,7 +75,7 @@
           "url": "https://huggingface.co/datasets/markov-ai/cad-1000-hours",
           "lastModified": "2026-11-08T20:06:37.000Z",
           "sha": "a8b90f4a75c7dc01ccd177aad177aca11573e137",
-          "likes": 1093,
+          "likes": 1145,
           "fingerprint": "82b11dc7be5ae27d"
         },
         {
@@ -115,7 +115,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub ghadinehme/VideoCAD：仓库最近推送 2026-12-04；默认分支 main；未取得正式 Release 信息；GitHub UDGOK/videocad：仓库最近推送 2025-11-20；默认分支 main；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "研究原型",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "68076bd5002a4cb1",
       "facts": [
         {
@@ -123,9 +123,9 @@
           "repo": "ghadinehme/VideoCAD",
           "url": "https://github.com/ghadinehme/VideoCAD",
           "pushedAt": "2026-12-04T01:38:24Z",
-          "updatedAt": "2026-12-04T13:57:25Z",
+          "updatedAt": "2026-12-23T11:14:29Z",
           "defaultBranch": "main",
-          "stars": 235,
+          "stars": 236,
           "release": null,
           "recentCommits": [
             {
@@ -205,21 +205,21 @@
           "url": "https://www.codestack.net/solidworks-api/document/sketch/loop-sketch-segments/"
         }
       ],
-      "state": "no_material_update",
-      "label": "本期未检测到变化",
-      "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub xarial/xcad：仓库最近推送 2026-11-20；默认分支 master；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
+      "state": "updated",
+      "label": "来源发生变化，待核实",
+      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub xarial/xcad：仓库最近推送 2026-12-26；默认分支 master；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "可试用的工程执行层",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "c1aec5c3b3933147",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "40c7a3ed7a6fabbc",
       "facts": [
         {
           "type": "github",
           "repo": "xarial/xcad",
           "url": "https://github.com/xarial/xcad",
-          "pushedAt": "2026-11-20T03:03:03Z",
-          "updatedAt": "2026-12-18T02:39:12Z",
+          "pushedAt": "2026-12-26T06:31:24Z",
+          "updatedAt": "2026-12-24T23:25:56Z",
           "defaultBranch": "master",
-          "stars": 229,
+          "stars": 231,
           "release": null,
           "recentCommits": [
             {
@@ -242,7 +242,7 @@
             }
           ],
           "commitsError": null,
-          "fingerprint": "347b2f59ea203bc0"
+          "fingerprint": "ee37d3d4d28d4d5f"
         }
       ]
     },
@@ -267,7 +267,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub haunchen/solidworks-mcp：仓库最近推送 2026-06-12；默认分支 main；最新 Release v0.1.0（2026-06-12）。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "开源原型 / 可试用",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "14c9dc25ff979677",
       "facts": [
         {
@@ -326,7 +326,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub Adam-Schildkraut/solidworks-mcp：仓库最近推送 2025-08-11；默认分支 main；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "开源原型",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "62824cf7cf2f25a9",
       "facts": [
         {
@@ -388,7 +388,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub gudo7208/CAD-Coder：仓库最近推送 2026-01-09；默认分支 main；未取得正式 Release 信息；GitHub anniedoris/CAD-Coder：仓库最近推送 2025-07-17；默认分支 main；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "研究基线",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "722a13e95a94a3c0",
       "facts": [
         {
@@ -396,9 +396,9 @@
           "repo": "gudo7208/CAD-Coder",
           "url": "https://github.com/gudo7208/CAD-Coder",
           "pushedAt": "2026-01-09T09:04:54Z",
-          "updatedAt": "2026-12-11T08:20:57Z",
+          "updatedAt": "2026-12-25T09:07:52Z",
           "defaultBranch": "main",
-          "stars": 14,
+          "stars": 15,
           "release": null,
           "recentCommits": [
             {
@@ -428,9 +428,9 @@
           "repo": "anniedoris/CAD-Coder",
           "url": "https://github.com/anniedoris/CAD-Coder",
           "pushedAt": "2025-07-17T17:51:08Z",
-          "updatedAt": "2026-12-22T07:41:33Z",
+          "updatedAt": "2026-12-25T21:43:00Z",
           "defaultBranch": "main",
-          "stars": 224,
+          "stars": 225,
           "release": null,
           "recentCommits": [
             {
@@ -480,10 +480,10 @@
       ],
       "state": "updated",
       "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub huggingface/cadgenbench：仓库最近推送 2026-10-22；默认分支 main；未取得正式 Release 信息；Hugging Face space HuggingAI4Engineering/CADGenBench：最近修改 2026-08-07；Hugging Face dataset HuggingAI4Engineering/cadgenbench-submissions：最近修改 2026-12-23。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
+      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub huggingface/cadgenbench：仓库最近推送 2026-10-22；默认分支 main；未取得正式 Release 信息；Hugging Face space HuggingAI4Engineering/CADGenBench：最近修改 2026-08-07；Hugging Face dataset HuggingAI4Engineering/cadgenbench-submissions：最近修改 2026-12-26。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "可公开评测 / 非生产认证",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "0f6f95710732244c",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "c2456c16c0c4335e",
       "facts": [
         {
           "type": "github",
@@ -532,10 +532,10 @@
           "kind": "dataset",
           "id": "HuggingAI4Engineering/cadgenbench-submissions",
           "url": "https://huggingface.co/datasets/HuggingAI4Engineering/cadgenbench-submissions",
-          "lastModified": "2026-12-23T06:18:50.000Z",
-          "sha": "4007c0ab0e1a63f5e0c84fc43c843331e16eeecd",
-          "likes": 4,
-          "fingerprint": "48d400445d765dba"
+          "lastModified": "2026-12-26T04:31:27.000Z",
+          "sha": "01c2a5df56047c95c07b0f5675cb53aa05fdc3cc",
+          "likes": 3,
+          "fingerprint": "3cab58618daa066a"
         }
       ]
     },
@@ -564,7 +564,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。官方网页 AI Lab | Autodesk Research：本次抓取内容指纹已记录；官方网页 Neural CAD: How AI Can Reason Directly in Design and Engineering：本次抓取内容指纹已记录；官方网页 CAD-LLM: Large Language Model for CAD Generation：本次抓取内容指纹已记录。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "研究",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "e6c624e91a14f778",
       "facts": [
         {
@@ -608,7 +608,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub n3r/AgentCAD：仓库最近推送 2026-08-26；默认分支 main；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "开源研究/工程原型",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "f258e29b4755a6b2",
       "facts": [
         {
@@ -666,7 +666,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub Jane-o-O-o-O/Agent-CAD：仓库最近推送 2026-12-12；默认分支 main；未取得正式 Release 信息。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "开源工程原型",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "1dbfd676677c17c6",
       "facts": [
         {
@@ -674,9 +674,9 @@
           "repo": "Jane-o-O-o-O/Agent-CAD",
           "url": "https://github.com/Jane-o-O-o-O/Agent-CAD",
           "pushedAt": "2026-12-12T17:13:18Z",
-          "updatedAt": "2026-12-17T12:09:32Z",
+          "updatedAt": "2026-12-23T17:24:46Z",
           "defaultBranch": "main",
-          "stars": 16,
+          "stars": 17,
           "release": null,
           "recentCommits": [
             {
@@ -716,11 +716,11 @@
           "url": "https://github.com/hjbaard/SolidWorks-MCP"
         }
       ],
-      "state": "updated",
-      "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub hjbaard/SolidWorks-MCP：仓库最近推送 2026-12-23；默认分支 main；最新 Release v0.22.2（2026-12-23）。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
+      "state": "no_material_update",
+      "label": "本期未检测到变化",
+      "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub hjbaard/SolidWorks-MCP：仓库最近推送 2026-12-23；默认分支 main；最新 Release v0.22.2（2026-12-23）。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "开源原型 / 需版本实测",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "11568647e877308d",
       "facts": [
         {
@@ -728,9 +728,9 @@
           "repo": "hjbaard/SolidWorks-MCP",
           "url": "https://github.com/hjbaard/SolidWorks-MCP",
           "pushedAt": "2026-12-23T06:13:31Z",
-          "updatedAt": "2026-12-23T07:11:18Z",
+          "updatedAt": "2026-12-25T12:08:34Z",
           "defaultBranch": "main",
-          "stars": 94,
+          "stars": 96,
           "release": {
             "tag": "v0.22.2",
             "publishedAt": "2026-12-23T06:13:32Z",
@@ -777,16 +777,16 @@
       ],
       "state": "updated",
       "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub taucad/tau：仓库最近推送 2026-12-23；默认分支 main；最新 Release desktop@0.7.0（2026-12-16）。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
+      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub taucad/tau：仓库最近推送 2026-12-26；默认分支 main；最新 Release desktop@0.7.0（2026-12-16）。CAD 项目落地需核对目标软件版本、原生模型和工程图输出。",
       "maturity": "开源平台原型",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "6abce192f06fbbf8",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "b22dbd85af3a13ae",
       "facts": [
         {
           "type": "github",
           "repo": "taucad/tau",
           "url": "https://github.com/taucad/tau",
-          "pushedAt": "2026-12-23T07:33:07Z",
+          "pushedAt": "2026-12-26T07:22:25Z",
           "updatedAt": "2026-12-21T10:13:23Z",
           "defaultBranch": "main",
           "stars": 68,
@@ -798,26 +798,26 @@
           },
           "recentCommits": [
             {
-              "sha": "77fa918ce2fb95cfca27c2f959ead746b17de5e5",
-              "title": "feat(brep-table-core,brep-lift-core): add the headless core of a parameter drag (#3953)",
-              "date": "2026-12-23T05:35:05Z",
-              "url": "https://github.com/taucad/tau/commit/77fa918ce2fb95cfca27c2f959ead746b17de5e5"
+              "sha": "74faee47e2d15b7abe87f2442ed6e80fb1c541d0",
+              "title": "chore(api): Turn on Rev0's spoken conversation on staging, 30 minutes a day (#4079)",
+              "date": "2026-12-26T05:47:33Z",
+              "url": "https://github.com/taucad/tau/commit/74faee47e2d15b7abe87f2442ed6e80fb1c541d0"
             },
             {
-              "sha": "5529035616aa551ba0b46160185bf9530c3f9d1b",
-              "title": "test(host): Quarantine 1 flaky test (#3959)",
-              "date": "2026-12-23T03:26:57Z",
-              "url": "https://github.com/taucad/tau/commit/5529035616aa551ba0b46160185bf9530c3f9d1b"
+              "sha": "11015b80382a132f559f32f287abd9a702f8071b",
+              "title": "feat(api-billing): Credit purchases made through Apple (#4071)",
+              "date": "2026-12-26T02:52:47Z",
+              "url": "https://github.com/taucad/tau/commit/11015b80382a132f559f32f287abd9a702f8071b"
             },
             {
-              "sha": "361452f436d8d739623961ecf610f9fd4e7b2d70",
-              "title": "test(host): Quarantine 1 flaky test (#3958)",
-              "date": "2026-12-23T03:17:01Z",
-              "url": "https://github.com/taucad/tau/commit/361452f436d8d739623961ecf610f9fd4e7b2d70"
+              "sha": "2df3e8207b84c4f8d6eedf43061a3052b131aa0f",
+              "title": "feat(api): List the language models a device can download and publish their files (#4068)",
+              "date": "2026-12-26T02:21:31Z",
+              "url": "https://github.com/taucad/tau/commit/2df3e8207b84c4f8d6eedf43061a3052b131aa0f"
             }
           ],
           "commitsError": null,
-          "fingerprint": "7ec76ceea9693399"
+          "fingerprint": "db697372c13c3adb"
         }
       ]
     },
@@ -840,19 +840,19 @@
       ],
       "state": "updated",
       "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub huggingface/lerobot：仓库最近推送 2026-12-23；默认分支 main；最新 Release v0.7.1（2026-12-10）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
+      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub huggingface/lerobot：仓库最近推送 2026-12-25；默认分支 main；最新 Release v0.7.1（2026-12-10）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "高活跃开源平台 / 真实机器人学习",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "740b227c3970153c",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "2ad7645a93684861",
       "facts": [
         {
           "type": "github",
           "repo": "huggingface/lerobot",
           "url": "https://github.com/huggingface/lerobot",
-          "pushedAt": "2026-12-23T03:26:47Z",
-          "updatedAt": "2026-12-23T07:33:21Z",
+          "pushedAt": "2026-12-25T13:30:45Z",
+          "updatedAt": "2026-12-26T02:00:10Z",
           "defaultBranch": "main",
-          "stars": 29643,
+          "stars": 29691,
           "release": {
             "tag": "v0.7.1",
             "publishedAt": "2026-12-10T15:58:04Z",
@@ -860,6 +860,12 @@
             "name": "Release v0.7.1"
           },
           "recentCommits": [
+            {
+              "sha": "9f4476652dc4371618fcbe1607620e2e3b9e46a2",
+              "title": "fix(train): require the training config in a selected local directory (#5605)",
+              "date": "2026-12-24T11:44:15Z",
+              "url": "https://github.com/huggingface/lerobot/commit/9f4476652dc4371618fcbe1607620e2e3b9e46a2"
+            },
             {
               "sha": "e536ac5e4b6f692a05f69b40078ea16ce2faa8fd",
               "title": "fix(eval): write the videos when the control rate is a float (#5786)",
@@ -871,16 +877,10 @@
               "title": "fix(praxis): fall back when flex-attention inductor option is unavailable (torch < 2.9) (#5793)",
               "date": "2026-12-22T11:59:15Z",
               "url": "https://github.com/huggingface/lerobot/commit/8ee7fb2e1db4b8ce519eae62963a524fd7e0a3c0"
-            },
-            {
-              "sha": "e7a398e1a91c0ff465f0ed907ca80631b4caf18c",
-              "title": "fix(datasets): recursively unpack nested FixedSizeList columns in LanceDatasetReader (#5442)",
-              "date": "2026-12-21T16:39:23Z",
-              "url": "https://github.com/huggingface/lerobot/commit/e7a398e1a91c0ff465f0ed907ca80631b4caf18c"
             }
           ],
           "commitsError": null,
-          "fingerprint": "764d0593cb505310"
+          "fingerprint": "2bd9ac48d1bac174"
         }
       ]
     },
@@ -903,19 +903,19 @@
       ],
       "state": "updated",
       "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub isaac-sim/IsaacLab：仓库最近推送 2026-12-23；默认分支 main；最新 Release v3.1.0（2026-12-19）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
+      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub isaac-sim/IsaacLab：仓库最近推送 2026-12-25；默认分支 main；最新 Release v3.1.0（2026-12-19）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "高活跃工程平台 / GPU 仿真",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "d826be45eae58c8d",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "05fcb8bd8d7dd759",
       "facts": [
         {
           "type": "github",
           "repo": "isaac-sim/IsaacLab",
           "url": "https://github.com/isaac-sim/IsaacLab",
-          "pushedAt": "2026-12-23T05:07:52Z",
-          "updatedAt": "2026-12-23T07:29:17Z",
+          "pushedAt": "2026-12-25T05:08:03Z",
+          "updatedAt": "2026-12-25T21:42:17Z",
           "defaultBranch": "main",
-          "stars": 8940,
+          "stars": 8964,
           "release": {
             "tag": "v3.1.0",
             "publishedAt": "2026-12-19T17:10:15Z",
@@ -924,26 +924,26 @@
           },
           "recentCommits": [
             {
-              "sha": "d1ee50a27686bce95ea839a707b01f7ea5e7dbf2",
+              "sha": "b417cecc7e0158b4cf1d85f021547ceaef2237a5",
               "title": "[CI][Auto Version Bump] Compile changelog fragments (schedule)",
-              "date": "2026-12-23T05:07:47Z",
-              "url": "https://github.com/isaac-sim/IsaacLab/commit/d1ee50a27686bce95ea839a707b01f7ea5e7dbf2"
+              "date": "2026-12-25T05:07:59Z",
+              "url": "https://github.com/isaac-sim/IsaacLab/commit/b417cecc7e0158b4cf1d85f021547ceaef2237a5"
             },
             {
-              "sha": "7531cabdff6627ec96d922f383c93812e33caa79",
-              "title": "Add ALOHA clutter benchmark environment (#9900)",
-              "date": "2026-12-23T02:29:38Z",
-              "url": "https://github.com/isaac-sim/IsaacLab/commit/7531cabdff6627ec96d922f383c93812e33caa79"
+              "sha": "2fa6806ba3b2e90c69406acd766c3d863a1e8358",
+              "title": "[Articulation] Resolve repeated body names by asset-relative path (#9796)",
+              "date": "2026-12-25T01:09:07Z",
+              "url": "https://github.com/isaac-sim/IsaacLab/commit/2fa6806ba3b2e90c69406acd766c3d863a1e8358"
             },
             {
-              "sha": "76458a614e5d15b392ddb3d49fa373bba4fda862",
-              "title": "Migrate tasks, Mimic and training workflows off Isaac Sim Kit (#9805)",
-              "date": "2026-12-22T08:00:01Z",
-              "url": "https://github.com/isaac-sim/IsaacLab/commit/76458a614e5d15b392ddb3d49fa373bba4fda862"
+              "sha": "ff57564beb826818b0b090baf99009639e61cf89",
+              "title": "[CI][Auto Version Bump] Compile changelog fragments (schedule)",
+              "date": "2026-12-24T05:07:42Z",
+              "url": "https://github.com/isaac-sim/IsaacLab/commit/ff57564beb826818b0b090baf99009639e61cf89"
             }
           ],
           "commitsError": null,
-          "fingerprint": "27d5a1f5fb5cabcb"
+          "fingerprint": "4dbcb544273c3ee5"
         }
       ]
     },
@@ -968,7 +968,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub Physical-Intelligence/openpi：仓库最近推送 2026-08-24；默认分支 main；未取得正式 Release 信息。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "高关注研究工程 / VLA 原型",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "cb49083edbb7bd81",
       "facts": [
         {
@@ -976,9 +976,9 @@
           "repo": "Physical-Intelligence/openpi",
           "url": "https://github.com/Physical-Intelligence/openpi",
           "pushedAt": "2026-08-24T16:27:13Z",
-          "updatedAt": "2026-12-23T06:26:11Z",
+          "updatedAt": "2026-12-26T04:49:37Z",
           "defaultBranch": "main",
-          "stars": 15081,
+          "stars": 15101,
           "release": null,
           "recentCommits": [
             {
@@ -1026,7 +1026,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub haosulab/ManiSkill：仓库最近推送 2026-08-04；默认分支 main；最新 Release v3.0.1（2026-04-21）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "高活跃研究平台 / 操作 benchmark",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "7f19cdb04ee73d5b",
       "facts": [
         {
@@ -1034,9 +1034,9 @@
           "repo": "haosulab/ManiSkill",
           "url": "https://github.com/mani-skill/ManiSkill",
           "pushedAt": "2026-08-04T16:38:18Z",
-          "updatedAt": "2026-12-23T04:42:11Z",
+          "updatedAt": "2026-12-25T19:06:38Z",
           "defaultBranch": "main",
-          "stars": 3614,
+          "stars": 3622,
           "release": {
             "tag": "v3.0.1",
             "publishedAt": "2026-04-21T05:51:06Z",
@@ -1089,17 +1089,17 @@
       "label": "来源发生变化，待核实",
       "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub google-deepmind/mujoco：仓库最近推送 2026-12-23；默认分支 main；最新 Release 4.2.0（2026-12-16）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "高活跃基础设施 / 物理仿真",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "0218b8adfa230b62",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "631c9f4ef02c13c1",
       "facts": [
         {
           "type": "github",
           "repo": "google-deepmind/mujoco",
           "url": "https://github.com/google-deepmind/mujoco",
-          "pushedAt": "2026-12-23T01:19:42Z",
-          "updatedAt": "2026-12-23T06:38:22Z",
+          "pushedAt": "2026-12-23T21:22:57Z",
+          "updatedAt": "2026-12-26T07:34:13Z",
           "defaultBranch": "main",
-          "stars": 19193,
+          "stars": 19280,
           "release": {
             "tag": "4.2.0",
             "publishedAt": "2026-12-16T19:45:53Z",
@@ -1108,26 +1108,26 @@
           },
           "recentCommits": [
             {
-              "sha": "77771cea5d170304c84e4cb64a7da166d57d983d",
-              "title": "Add Python bindings changelog entry and reorder upcoming section.",
-              "date": "2026-12-23T01:17:16Z",
-              "url": "https://github.com/google-deepmind/mujoco/commit/77771cea5d170304c84e4cb64a7da166d57d983d"
+              "sha": "f282b94579a3818c7aa13b42f30fad1e9f0b97ef",
+              "title": "Add correlation-aware confidence intervals to mujoco.sysid.",
+              "date": "2026-12-23T21:20:20Z",
+              "url": "https://github.com/google-deepmind/mujoco/commit/f282b94579a3818c7aa13b42f30fad1e9f0b97ef"
             },
             {
-              "sha": "cf1512c91c59e3ce93162a240242367fd2cad72f",
-              "title": "Stop leaking Eigen/Eigen and Eigen::Tensor via errors.h.",
-              "date": "2026-12-23T00:59:50Z",
-              "url": "https://github.com/google-deepmind/mujoco/commit/cf1512c91c59e3ce93162a240242367fd2cad72f"
+              "sha": "f24856e258cf28bad872ca586ff2f723c2f6391c",
+              "title": "Use CMAKE_REQUIRED_LINK_OPTIONS for linker flag checks.",
+              "date": "2026-12-23T14:50:21Z",
+              "url": "https://github.com/google-deepmind/mujoco/commit/f24856e258cf28bad872ca586ff2f723c2f6391c"
             },
             {
-              "sha": "46c6ea1542de0dd4596818c05eb6b240d9bac21d",
-              "title": "Remove unused verification flags from mujoco.sysid signal modules.",
-              "date": "2026-12-22T23:58:52Z",
-              "url": "https://github.com/google-deepmind/mujoco/commit/46c6ea1542de0dd4596818c05eb6b240d9bac21d"
+              "sha": "eb351e8f66d96a4156dbf13db8303fc112c03d1e",
+              "title": "Cite MuJoCable in tendon docs, changelog, and model README.",
+              "date": "2026-12-23T14:10:13Z",
+              "url": "https://github.com/google-deepmind/mujoco/commit/eb351e8f66d96a4156dbf13db8303fc112c03d1e"
             }
           ],
           "commitsError": null,
-          "fingerprint": "f048b179c77756eb"
+          "fingerprint": "092f0237648d1e3a"
         }
       ]
     },
@@ -1144,11 +1144,11 @@
           "url": "https://github.com/google-deepmind/mujoco_menagerie"
         }
       ],
-      "state": "updated",
-      "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub google-deepmind/mujoco_menagerie：仓库最近推送 2026-12-22；默认分支 main；最新 Release assets（2026-09-04）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
+      "state": "no_material_update",
+      "label": "本期未检测到变化",
+      "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub google-deepmind/mujoco_menagerie：仓库最近推送 2026-12-22；默认分支 main；最新 Release assets（2026-09-04）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "活跃开源资产库 / 仿真模型",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "9e88a95be3c3354f",
       "facts": [
         {
@@ -1156,9 +1156,9 @@
           "repo": "google-deepmind/mujoco_menagerie",
           "url": "https://github.com/google-deepmind/mujoco_menagerie",
           "pushedAt": "2026-12-22T23:01:09Z",
-          "updatedAt": "2026-12-23T01:59:06Z",
+          "updatedAt": "2026-12-25T23:46:02Z",
           "defaultBranch": "main",
-          "stars": 4676,
+          "stars": 4698,
           "release": {
             "tag": "assets",
             "publishedAt": "2026-09-04T16:50:01Z",
@@ -1211,7 +1211,7 @@
       "label": "本期未检测到变化",
       "summary": "本期未检测到来源元数据变化，不代表项目没有任何活动。GitHub ARISE-Initiative/robosuite：仓库最近推送 2026-12-14；默认分支 master；最新 Release v1.5.2（2025-12-24）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "活跃研究框架 / 操作 benchmark",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-26",
       "fingerprint": "b5c4c2be8b77b596",
       "facts": [
         {
@@ -1219,9 +1219,9 @@
           "repo": "ARISE-Initiative/robosuite",
           "url": "https://github.com/ARISE-Initiative/robosuite",
           "pushedAt": "2026-12-14T21:33:23Z",
-          "updatedAt": "2026-12-22T21:57:17Z",
+          "updatedAt": "2026-12-24T07:58:41Z",
           "defaultBranch": "master",
-          "stars": 2766,
+          "stars": 2769,
           "release": {
             "tag": "v1.5.2",
             "publishedAt": "2025-12-24T22:28:42Z",
@@ -1272,19 +1272,19 @@
       ],
       "state": "updated",
       "label": "来源发生变化，待核实",
-      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub RobotLocomotion/drake：仓库最近推送 2026-12-23；默认分支 master；最新 Release v1.60.0（2026-12-15）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
+      "summary": "检测到来源元数据发生变化，是否属于新功能或新版本请查看原始记录。GitHub RobotLocomotion/drake：仓库最近推送 2026-12-26；默认分支 master；最新 Release v1.60.0（2026-12-15）。机器人项目落地需核对版本兼容、仿真与真实硬件安全。",
       "maturity": "高影响力研究平台 / 动力学与控制",
-      "lastVerified": "2026-12-23",
-      "fingerprint": "7689f548649867d3",
+      "lastVerified": "2026-12-26",
+      "fingerprint": "6585685aa087e6b2",
       "facts": [
         {
           "type": "github",
           "repo": "RobotLocomotion/drake",
           "url": "https://github.com/RobotLocomotion/drake",
-          "pushedAt": "2026-12-23T07:31:52Z",
-          "updatedAt": "2026-12-23T05:52:42Z",
+          "pushedAt": "2026-12-26T05:37:50Z",
+          "updatedAt": "2026-12-26T04:13:29Z",
           "defaultBranch": "master",
-          "stars": 4306,
+          "stars": 4311,
           "release": {
             "tag": "v1.60.0",
             "publishedAt": "2026-12-15T16:39:15Z",
@@ -1293,26 +1293,26 @@
           },
           "recentCommits": [
             {
-              "sha": "42d4c4cfaef575f0e0ee595c9c7e557f323c144f",
-              "title": "Update dependency bazel to v9.4.0 (#25462)",
-              "date": "2026-12-22T21:38:27Z",
-              "url": "https://github.com/RobotLocomotion/drake/commit/42d4c4cfaef575f0e0ee595c9c7e557f323c144f"
+              "sha": "e7cd32726458077771ca2a9d09939bcae4cfa3d0",
+              "title": "[multibody] Preserve mobilizer state settings across scalar conversion (#25454)",
+              "date": "2026-12-24T19:38:16Z",
+              "url": "https://github.com/RobotLocomotion/drake/commit/e7cd32726458077771ca2a9d09939bcae4cfa3d0"
             },
             {
-              "sha": "a872435f8bd348ec52ba53b1618efd8e3775ce68",
-              "title": "[multibody] Add WeldJoint reaction_force_required (#25431)",
-              "date": "2026-12-22T18:54:52Z",
-              "url": "https://github.com/RobotLocomotion/drake/commit/a872435f8bd348ec52ba53b1618efd8e3775ce68"
+              "sha": "098617e746d0d7117df8029669fdcc7ce6040661",
+              "title": "[pydrake] Handle keywords and empty field names in namedview (#25473)",
+              "date": "2026-12-24T18:07:12Z",
+              "url": "https://github.com/RobotLocomotion/drake/commit/098617e746d0d7117df8029669fdcc7ce6040661"
             },
             {
-              "sha": "3838494974870fdb0457a2474f2005569118c70b",
-              "title": "[multibody] Fix per-model instance position and velocity names (#25441)",
-              "date": "2026-12-22T02:05:03Z",
-              "url": "https://github.com/RobotLocomotion/drake/commit/3838494974870fdb0457a2474f2005569118c70b"
+              "sha": "648a5a4a56eccc0e40595082293c3ad5056c0a4a",
+              "title": "[pydrake] Fix empty string handling in yaml_load (#25475)",
+              "date": "2026-12-24T17:23:17Z",
+              "url": "https://github.com/RobotLocomotion/drake/commit/648a5a4a56eccc0e40595082293c3ad5056c0a4a"
             }
           ],
           "commitsError": null,
-          "fingerprint": "4100fb0fd85ff154"
+          "fingerprint": "1a7ed871cf92777e"
         }
       ]
     }
@@ -1326,7 +1326,7 @@
     }
   ],
   "latestReport": {
-    "date": "2026-12-23",
-    "url": "./reports/AI-CAD-追踪报告-2026-12-23.md"
+    "date": "2026-12-26",
+    "url": "./reports/AI-CAD-追踪报告-2026-12-26.md"
   }
 }
